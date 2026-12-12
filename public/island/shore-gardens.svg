@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b727c"/><stop offset=".65" stop-color="#b2e2b5"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#379884"/><stop offset="1" stop-color="#004457"/></linearGradient>
+  <path id="gull" d="M0 3 Q5 -1 10 4 Q14 -2 20 0 Q14 1 10 7 Q5 2 0 3Z"/>
+  <path id="leaf" d="M0 0 C-65 6-64-53-89-67 C-48-62-14-60 0 0Z"/>
+  <g id="fan"><use href="#leaf"/><use href="#leaf" transform="scale(.94) rotate(31)"/><use href="#leaf" transform="scale(.9) rotate(-32)"/><use href="#leaf" transform="scale(.88) rotate(67)"/><use href="#leaf" transform="scale(.86) rotate(-63)"/></g>
+  <g id="petal"><path d="M0 0Q-43-29-39-54Q-33-70-18-68-5-84 11-70 36-69 34-54 33-28 0 0"/><path d="M0 0l-12-51 15 28 10-34-2 31 15-15Z" fill="#cc4c49"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h480v270H0z"/>
+<circle fill="#ffe8ac" cx="304" cy="91" r="46"/>
+<g fill="none" stroke="#ffe8ac" opacity=".4"><circle cx="304" cy="91" r="51"/><circle cx="304" cy="91" r="55"/></g>
+<path fill="#ffe8ac" opacity=".36" d="M-10 70q56-17 91-7 28-4 54 2h-51l18 2zM283 45q33-8 55-6 18-8 35-2 30-3 58 7h-78l12 2zM360 93q20-5 53-5 28-10 77-4v8z"/>
+<g fill="#004457"><use href="#gull" x="103" y="92"/><use href="#gull" transform="translate(83 84) scale(.7)"/><use href="#gull" transform="translate(125 86) scale(.49)"/></g>
+<path d="M0 136l46-12 30 1 45-15 30 1 52 21 25 2 34 13h42l51-8 18-9 30-3 47-25 30 4v77H0" fill="#379884"/>
+<path d="M0 101q36 0 53 22 10-4 21 7 23-3 48 13l66 14 136-6q42 1 87-17 32-17 69-5v48H0" fill="#046872"/>
+<path fill="url(#water)" d="M0 155h480v116H0z"/>
+<path stroke="#ffe8ac" stroke-width="2" stroke-linecap="round" opacity=".7" d="M300 160.0h7M294 168.8h26.25M288 177.6h45.5M311 186.4h14M285 195.2h33.25M279 204.0h52.5M302 212.8h21M296 221.6h40.25M299 230.4h8.75M293 239.2h28M287 248.0h47.25M310 256.8h15.75M284 265.6h35"/>
+<path stroke="#b9efea" stroke-width="1.2" stroke-linecap="round" opacity=".56" fill="none" d="M12 171h59m8 0h21m28 8h77m9 0h27m-155 13h59m7 5h31m-140 9h89m95 4h32m16 0h43m82-44h60m-99 11h46m9 0h72m-94 17h89m-63 16h34m-12 14h-93m-113 16h62M6 238h139m9-4h21m-42 12h81"/>
+
+<g fill="#025d59"><use href="#fan" transform="translate(77 181) rotate(60) scale(1.65)"/><use href="#fan" transform="translate(427 155) rotate(-4) scale(1.59)"/></g>
+<g fill="#25866c"><use href="#fan" transform="translate(170 220) rotate(55) scale(1.32)"/><use href="#fan" transform="translate(312 197) rotate(15) scale(1.08)"/></g>
+<path d="M0 162q84-2 157 52 161 5 323-58v120H0Z" fill="#043f4a"/>
+<g transform="translate(236 117)" fill="#f6865e"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/></g>
+<circle cx="236" cy="117" r="13" fill="#a13742"/><path d="M235 119Q246 95 297 78" fill="none" stroke="#ffdf86" stroke-width="4"/>
+<path d="M265 87l25-9" stroke="#ffce6c" stroke-width="11" stroke-dasharray="2 4"/><circle cx="297" cy="78" r="4" fill="#ffde78"/>
+<g fill="#003247"><use href="#fan" transform="translate(119 278) rotate(53) scale(1.1)"/><use href="#fan" transform="translate(298 289) rotate(29) scale(1.2)"/><use href="#fan" transform="translate(429 255) rotate(63) scale(1.1)"/></g>
+</svg>

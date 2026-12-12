@@ -1,0 +1,624 @@
+/* Saltwater and paper • Four openings, one way to check dates. */
+:root {
+  --foam:#fcf6eb; --paper:#fffaf0; --ink:#062952; --booking:#ffbc86;
+  --grain:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' width='140' height='140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.71' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.115' filter='url(%23a)'/%3E%3C/svg%3E");
+  --folio:'Times New Roman',Georgia,serif;
+}
+body,.day .ribbon,.day:is(.villa-hero,.island-hero) { background:var(--grain),var(--foam) }
+.day .masthead .top-dates,#navigation .pill[href="#live-calendar"],.stay .pill.calendar-toggle {
+  background:var(--booking); color:#071f3c; border-radius:7px; font-weight:650; box-shadow:none; border:0; min-height:46px;
+}
+.day .masthead .top-dates:is(:hover,:focus-visible),#navigation .pill[href="#live-calendar"]:hover,.stay .pill.calendar-toggle:hover { background:#ffd0a8 }
+.day .masthead .top-dates svg { width:1.18em; transition:transform .35s var(--ease) }
+.day .masthead .top-dates:hover svg,.house-links a:hover svg,.map-invite button:hover svg:last-child { transform:translateX(4px) }
+.day .masthead .wordmark { gap:12px; color:inherit }
+.day .masthead .wordmark svg { color:inherit; stroke-width:1.4 }
+.day .identity { font:normal clamp(22px,2.05vw,34px)/1 var(--serif); letter-spacing:-.052em; white-space:nowrap }
+.day .identity small { display:none }
+.day .masthead .main-nav { font-size:clamp(15px,1.16vw,20px); font-family:var(--serif); font-weight:400 }
+.day .masthead .main-nav > * { font:inherit; color:inherit; letter-spacing:-.012em }
+.day .masthead .main-nav > [aria-current="page"] { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:7px }
+.day .masthead .main-nav > [aria-current="page"]::after { display:none }
+.day .masthead .hamburger,.day .masthead .quick-lang { color:inherit; border:0; min-height:44px }
+.day .masthead .hamburger { border-radius:0; background:none; box-shadow:none }
+.day .day-main h1#day-title { font-family:var(--folio); font-weight:400; letter-spacing:-.044em; line-height:.88; padding:0; margin:0; color:var(--paper); text-wrap:balance }
+.day .day-main h1#day-title :is(span,em) { display:inline; margin:0; font:inherit; letter-spacing:inherit; line-height:inherit; color:inherit }
+.day .day-main h1#day-title em { font-style:italic; letter-spacing:-.047em }
+.day .day-actions .visit-villa { min-height:52px; padding:0 1.75em; color:var(--ink); background:var(--paper); border-radius:6px; box-shadow:none }
+.day .day-actions .visit-villa svg { display:block; stroke-width:1.55; width:1.3em }
+.day .day-actions .visit-villa:hover { background:white }
+.day .day-actions #story-action { min-height:48px; color:white }
+.day:not(.guide-hero)::before { background:linear-gradient(#002449b0,transparent 21%,transparent 81%,#03285044) }
+.day:not(.guide-hero)::after { background:radial-gradient(ellipse 69% 58% at 8% 56%,#012347d9 0%,#02223c96 43%,transparent 86%) }
+.day:not(.guide-hero) .scenery { height:calc(100% - 80px); mask-image:none }
+.day:not(.guide-hero) .day-main { padding-block:clamp(54px,8svh,140px) clamp(87px,10.5svh,158px); align-items:center }
+.day:not(.guide-hero) .story .words { height:auto; min-height:0 }
+.day:not(.guide-hero) h1#day-title { font-size:clamp(90px,min(9.9vw,15.5svh),202px); text-shadow:0 2px 24px #06213340 }
+.day:not(.guide-hero) h1#day-title em { display:block; font-size:1.05em; margin-left:-.015em }
+.day:not(.guide-hero) #day-copy { margin-top:clamp(18px,2.65svh,32px); font-size:clamp(17px,1.27vw,22px); color:white; max-width:26em; line-height:1.47; text-shadow:0 1px 6px #00172d }
+.day .day-actions { gap:clamp(20px,2.3vw,42px); margin-top:clamp(19px,3.5svh,40px) }
+.day .ribbon { --track:26px; position:relative; color:var(--ink); padding:4px 0 clamp(20px,3.2svh,48px); z-index:1 }
+.day .ribbon .shore { position:absolute; width:100%; height:clamp(86px,12.5svh,172px); inset:auto 0 calc(100% - 1px); color:var(--foam); z-index:-1 }
+.day .ribbon-inner { width:var(--reading); display:grid; grid-template-columns:1fr minmax(48%,730px) 1fr; align-items:center; gap:20px; position:relative; color:inherit }
+.day .ribbon .chapters { width:100%; grid-area:1 / 2; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); color:inherit; margin:0; max-width:none; padding:0 }
+.day .ribbon .chapter { color:var(--ink); text-shadow:none; opacity:1; background:none; font-weight:400; border:none; box-shadow:none; padding:calc(var(--track) + 3px) 0 2px; min-height:68px; transition:color .3s }
+.day .ribbon .chapter-copy { color:inherit; line-height:1.1; gap:4px }
+.day .ribbon .chapter-copy::before,.day .ribbon .chapter::before,.day .ribbon .chapter::after { display:none }
+.day .ribbon .chapter + .chapter::after { display:block; position:absolute; content:""; width:1px; height:31px; inset:auto auto 10px 0; background:#162f503c; transform:none }
+.day .ribbon .chapter strong { font:400 clamp(27px,2.25vw,44px)/1 var(--serif); color:inherit; letter-spacing:-.04em; text-shadow:none }
+.day .ribbon .chapter:is(:hover,:focus-visible) strong { color:#035f79 }
+.day .ribbon .chapter .time { color:#485d6a; font:500 clamp(12px,1vw,16px)/1.35 'Segoe UI',sans-serif; letter-spacing:.025em }
+.day .sun-track > svg { stroke:#bf7431; stroke-width:1; height:var(--track); fill:none; opacity:.75; left:0 }
+.day .sun-track i { width:clamp(47px,4.1vw,70px); height:auto; aspect-ratio:68/36; transform:translate(-50%,-94%); background:transparent; border:0; box-shadow:none; color:#bd6824 }
+.day .sun-track i svg { position:static; width:100%; height:100%; stroke:currentColor; overflow:visible }
+.day .sun-track i::before,.day .sun-track i::after { display:none }
+.day:not(.guide-hero) .ribbon .scene-nav { display:contents; color:var(--ink) }
+.day .ribbon .scene-nav .lens,.day .ribbon .scene-nav .day-player { font-size:clamp(14px,1vw,18px); font-weight:500; color:var(--ink); min-height:46px; padding:0; margin-top:var(--track); text-shadow:none; border:0; justify-self:start }
+.day .ribbon .scene-nav .lens { grid-area:1 / 1 }
+.day .ribbon .scene-nav .day-player { grid-area:1 / 3; justify-self:end }
+.day .scene-nav .lens .lens-label { color:inherit; text-shadow:none }
+.day .ribbon .scene-nav button:hover { color:#006580 }
+.day .ribbon .scene-nav .round { display:none }
+/* The house, with a print guests can open in the photo viewer. */
+.day.guide-hero { min-height:96svh }
+.day.guide-hero:is(.villa-hero,.island-hero) { color:var(--ink); min-height:clamp(705px,98svh,1300px) }
+.day.guide-hero:is(.villa-hero,.island-hero)::before,.day.guide-hero:is(.villa-hero,.island-hero)::after,.day:is(.villa-hero,.island-hero) .shore { display:none }
+.day:is(.villa-hero,.island-hero) .masthead:not(.underway) { color:var(--ink) }
+.day:is(.villa-hero,.island-hero) .masthead:not(.underway) :is(.nav-link,.identity,.language,.quick-lang,.main-nav > *) { color:inherit; text-shadow:none }
+.day:is(.villa-hero,.island-hero) .masthead:not(.underway) .language [aria-pressed=true] { color:var(--ink) }
+.day.villa-hero .scenery { position:absolute; inset:0 0 0 auto; width:65%; height:100%; mask-image:none; clip-path:ellipse(100% 110% at 100% 42%); z-index:-1 }
+.day.villa-hero .scenery img.shown { object-position:47% 60% }
+.day.villa-hero .scenery::after { position:absolute; content:''; inset:0; background:linear-gradient(#002b56c4,transparent 23%) }
+.day.villa-hero .masthead:not(.underway) :is(.main-nav,.utilities) { color:white; text-shadow:0 1px 6px #002140 }
+.day.villa-hero .masthead:not(.underway) .language [aria-pressed=true] { color:white }
+.day.villa-hero .day-main,.day.island-hero .day-main { width:100%; padding:0; position:static; display:flex; align-items:center; margin:0; flex:1 }
+.day.villa-hero .day-main .story,.day.island-hero .day-main .story { width:33%; margin:0 0 0 5.5%; padding:0; text-align:left }
+.day.villa-hero .day-main .story { padding-block:clamp(92px,12svh,180px) 46px }
+.day.villa-hero h1#day-title,.day.island-hero h1#day-title { color:var(--ink); text-shadow:none; text-align:left; font-size:clamp(62px,min(7.4vw,12.6svh),170px); line-height:.98; margin:0 0 .35em -.03em }
+.day.villa-hero .engraving { position:absolute; left:-3.2vw; top:calc(var(--bar) - 1svh); width:clamp(190px,min(22.5vw,33svh),440px); mix-blend-mode:multiply; rotate:-9deg; pointer-events:none }
+.house-facts { list-style:none; padding:0; display:flex; flex-direction:column; gap:0; margin:0 0 clamp(20px,4svh,52px); max-width:21vw }
+.house-facts li { font-size:clamp(14px,1.22vw,22px); line-height:1.25; font-weight:450; letter-spacing:.017em; padding:.86em 0; border-top:1px solid #09265345 }
+.house-links { display:flex; flex-direction:column; align-items:start; gap:2px }
+.house-links a,.map-invite button { gap:16px; min-height:46px; font-weight:600; color:var(--ink); border-radius:0 }
+.house-links a:first-child { border-bottom:1px solid; margin-bottom:4px }
+.house-links a svg,.map-invite button svg { transition:transform .45s var(--ease); stroke-width:1.4 }
+.print { position:absolute; display:flex; flex-direction:column; gap:0; background:#fffefa; padding:clamp(8px,1vw,16px); width:clamp(185px,21vw,380px); transform:rotate(-8deg); bottom:9%; left:30%; border-radius:1px; box-shadow:0 18px 25px -6px #14202c4d,0 2px 6px #162c3f30; transition:transform .5s var(--ease) }
+.print img { width:100%; aspect-ratio:1.23; object-fit:cover }
+.print span { font:italic clamp(16px,1.45vw,27px)/1.2 var(--serif); padding:.7em 0 .15em; letter-spacing:-.03em }
+.print:is(:focus-visible,:hover) { transform:rotate(-3deg) translateY(-6px) scale(1.025) }
+/* North shore. */
+.day.bay-hero { min-height:100svh }
+.day.bay-hero .scenery { height:100%; mask-image:none }
+.day.bay-hero .scenery img.shown { object-position:66% 52% }
+.day.guide-hero.bay-hero::before { background:linear-gradient(#001d49a6,transparent 22%,transparent 90%,#03264b38) }
+.day.guide-hero.bay-hero::after { background:radial-gradient(ellipse 55% 50% at 50% 52%,#02274a94,#01234756 51%,transparent 90%) }
+.day.bay-hero .day-main { padding:8svh 0 calc(8svh + var(--bar)); align-items:center; justify-content:center }
+.day.bay-hero .day-main .story { text-align:center; width:100%; margin:0 }
+.day.bay-hero h1#day-title { font-size:clamp(94px,min(13.25vw,21svh),244px); line-height:1; margin:.12em 0 .25em; text-shadow:0 2px 25px #08253952 }
+.coastline,.film-link span { letter-spacing:.19em; font-size:clamp(13px,1.04vw,18px); font-weight:600; line-height:1.4; text-transform:uppercase; color:white; text-shadow:0 2px 6px #001c36 }
+.film-link { flex-direction:column; gap:14px; color:white; padding:5px 10px }
+.film-link svg { border-radius:50%; width:64px; height:64px; padding:14px; border:1.5px solid white; background:#03183540; transition:transform .4s var(--ease),background .4s }
+.film-link:is(:hover,:focus-visible) svg { transform:scale(1.1); background:#001f48a8 }
+.day.bay-hero .shore { color:var(--foam); height:clamp(95px,14svh,175px) }
+.day.bay-hero .voyage { position:absolute; inset:auto auto 0% 36%; width:67%; height:auto; pointer-events:none; z-index:0; stroke:white; opacity:.9; color:white; stroke-width:1; fill:none }
+.voyage .boat { animation:setting-out 4s ease-in-out both }
+.voyage .wake { animation:wake 4s var(--ease) both }
+@keyframes setting-out { from { translate:-20px 8px } 50% { translate:-6px -2px } to { translate:0 } }
+@keyframes wake { from { opacity:0; stroke-dashoffset:65 } to { opacity:1; stroke-dashoffset:0 } }
+/* Three paths out from the villa. */
+.day.island-hero .day-main .story { width:27.5%; margin:0 2% 0 5.4%; padding:32px 0; background:var(--grain),var(--foam) }
+.day.island-hero .day-main h1#day-title { font-size:clamp(56px,min(6.9vw,11.3svh),164px); line-height:.91; margin:0 }
+.day.island-hero .day-main h1#day-title em { display:block; white-space:nowrap; font-size:.93em }
+.day.island-hero .engraving { width:68%; max-width:320px; mix-blend-mode:multiply; margin:8% 0 4% 2%; rotate:-8deg }
+.day.island-hero .day-main #day-copy { font:400 clamp(18px,1.5vw,26px)/1.44 var(--serif); color:var(--ink); letter-spacing:-.018em; text-shadow:none; margin:0; width:86%; max-width:18em }
+.outings { display:flex; align-self:stretch; gap:5px; flex:1; margin:6px -3% 2.5vw 0; transform:skew(-4deg); padding-left:4px }
+.outing { position:relative; isolation:isolate; flex:1; border-radius:0; overflow:hidden; transition:flex .65s var(--ease); align-items:end; padding-bottom:clamp(60px,11svh,145px); color:white }
+.outing:first-child { border-radius:52% 0 0 0 / 66% 0 0 0; flex:1.12 }
+.outing img { position:absolute; z-index:-2; height:100%; width:calc(100% + 150px); max-width:none; object-fit:cover; inset:0 auto auto -75px; transform:skew(4deg); transition:scale .7s var(--ease) }
+.outing:nth-child(2) img { object-position:31% center }
+.outing:last-child img { object-position:17% 56% }
+.outing::after { position:absolute; content:""; inset:0; z-index:-1; background:linear-gradient(transparent 44%,#031e3d44 73%,#00234ad9) }
+.outing strong { font:italic clamp(27px,2.8vw,55px)/1 var(--folio); display:flex; align-items:center; gap:.4em; transform:skew(4deg); letter-spacing:-.04em; text-shadow:0 2px 9px #001e3e }
+.outing:last-child strong { margin-right:1vw }
+.outing strong svg { width:.84em; height:.84em; stroke-width:1.2 }
+.outing:focus-visible { outline:3px solid white; outline-offset:-9px; box-shadow:inset 0 0 0 6px var(--ink) }
+@media(min-width:761px) and (hover:hover) {
+  .outing:is(:hover,:focus-visible) strong { text-shadow:0 2px 12px #001b3d }
+  .outing:hover img { scale:1.04 }
+  .outing:lang(es) strong { font-size:clamp(20px,2.1vw,46px) }
+}
+.atlas-section.compact:not(:target) { margin:0; padding:0; color:var(--ink); background:none; overflow:visible; position:relative; min-height:0 }
+.atlas-section.compact::before,.atlas-section.compact::after,.atlas-section.compact:not(:target) .atlas-anchor,.atlas-section.compact:target .map-invite { display:none }
+.map-invite { margin:0 auto; border-block:1px solid #09265340 }
+.map-invite button { display:flex; width:100%; justify-content:start; padding:24px 0; font:400 clamp(24px,3vw,52px)/1.12 var(--serif); letter-spacing:-.04em }
+.map-invite button svg { width:1.12em; height:1.12em }
+.map-invite button svg:last-child { margin-left:auto }
+.day ~ .collections.frame,.day ~ .routes.frame { padding-block:clamp(46px,5vw,92px); margin-block:0; min-height:0 }
+.guide-hero ~ .collections .section-title { display:none }
+.guide-hero ~ .collections .guide-grid a,.guide-hero ~ .collections .guide-grid a:nth-child(even) { aspect-ratio:auto; min-height:0; height:clamp(145px,15vw,294px); border-radius:0; margin-top:0; padding:20px }
+.guide-hero ~ .collections .guide-grid strong { font-size:clamp(26px,2.8vw,54px) }
+.guide-hero ~ .collections .guide-grid small { display:none }
+.villa.frame { padding-top:clamp(48px,5vw,100px) }
+.tour .pins .hotspot span { min-height:26px; display:flex; align-items:center; border-radius:4px; padding:5px 10px; font-size:14px; text-shadow:none }
+#navigation { position:fixed; height:100dvh; max-height:none; top:0; bottom:0; width:min(100%,490px); max-width:none; margin:0 0 0 auto; border-radius:0; background:linear-gradient(154deg,#032148,#06476c); color:white; border:none; padding:clamp(20px,6vw,42px) }
+#navigation[open] { animation:sail-in .34s var(--ease) both }
+@keyframes sail-in { from { transform:translateX(36px); opacity:.35 } to { transform:none; opacity:1 } }
+#navigation .dialog-tools { background:none; padding:0; color:inherit }
+#navigation .close { color:inherit; background:transparent; border:1px solid #ffffff70; min-height:46px; min-width:46px }
+#navigation .dialog-tools strong { text-transform:uppercase; font:500 13px/1.2 'Segoe UI',sans-serif; letter-spacing:.19em; color:#e9efed }
+#navigation nav { display:flex; flex-direction:column; padding:0; gap:0; margin:4svh 0 0; align-items:stretch }
+#navigation nav > :not(.pill) { color:white; margin:0; text-align:left; justify-content:start; letter-spacing:-.035em; min-height:clamp(50px,7.6svh,86px); padding:0; background:none; font:400 clamp(26px,3.85svh,38px)/1.15 var(--serif); border-radius:0; border-bottom:1px solid #ffffff32 }
+#navigation nav > .nav-link[aria-current=page] { color:#9dedec; font-style:italic; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px }
+#navigation nav > .open-chart svg { display:none }
+#navigation nav .pill { margin-top:5svh; min-height:52px }
+#navigation::after { display:block; content:''; width:100%; height:44px; margin:3svh 0 0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='44'%3E%3Cpath stroke='%23a9dded' opacity='.6' fill='none' d='M0 10q80 18 154 2t160 0t208 0M0 16q80 18 154 2t160 0t208 0M0 22q80 18 154 2t160 0t208 0'/%3E%3C/svg%3E") center/cover }
+@media(max-width:1120px) {
+  .day .ribbon-inner { grid-template-columns:1fr 60% 1fr }
+  .day.villa-hero .masthead:not(.underway) .main-nav { color:white }
+  .day .masthead .identity { font-size:clamp(20px,2.2vw,25px) }
+  .day.villa-hero .day-main .story { margin-left:4% }
+  .house-facts { max-width:25vw }
+  .day.island-hero .day-main .story { margin-left:4% }
+  .day .masthead .top-dates { padding-inline:16px }
+}
+@media(max-width:760px) {
+  .day .masthead .wordmark { gap:6px }
+  .day .masthead .wordmark svg { display:block; width:33px; height:33px }
+  .day .masthead .identity { font-size:clamp(17px,4.85vw,25px) }
+  .day .masthead .top-dates { padding:0 14px; min-height:44px; border-radius:6px }
+  .day .masthead .top-dates svg { display:none }
+  .day .masthead .hamburger,.day .masthead .quick-lang { min-width:44px; min-height:44px; padding:0 }
+  .day .masthead .utilities { gap:3px }
+  .day:not(.guide-hero) { min-height:100svh }
+  .day:not(.guide-hero) .scenery { height:calc(100% - 100px) }
+  .day:not(.guide-hero)::before { background:linear-gradient(180deg,#001e44b2 0%,#01284812 18%,transparent 32%,#00204332 40%,#012345bd 66%,#052447d6 85%) }
+  .day:not(.guide-hero)::after { background:radial-gradient(ellipse 88% 40% at left 54%,#021c3d85,transparent) }
+  .day:not(.guide-hero) .day-main { padding:clamp(94px,18svh,220px) 0 clamp(65px,9.3svh,100px); align-items:end }
+  .day:not(.guide-hero) .story h1#day-title { font-size:clamp(65px,min(18.9vw,10.8svh),116px) }
+  .day:is([data-scene="1"],[data-scene="2"]):lang(es) .story h1#day-title { font-size:clamp(50px,min(15.3vw,10svh),99px) }
+  .day:not(.guide-hero) #day-copy { font-size:clamp(16px,4.2vw,20px); line-height:1.4; margin-top:17px; max-width:25em }
+  .day .day-actions { margin-top:18px; gap:clamp(13px,4vw,27px); flex-wrap:wrap }
+  .day .day-actions .visit-villa { min-height:46px; gap:10px; padding:0 1.15em }
+  .day .day-actions .visit-villa svg { display:block }
+  .day .ribbon { --track:19px; padding:0 0 max(9px,env(safe-area-inset-bottom)) }
+  .day .ribbon .shore { height:clamp(66px,8svh,85px) }
+  .day .ribbon-inner { display:flex; flex-direction:column; gap:3px; width:calc(100% - 22px) }
+  .day .ribbon .chapter { padding-top:calc(var(--track) + 1px) }
+  .day .ribbon .chapter strong { font-size:clamp(24px,6.55vw,36px) }
+  .day .ribbon .chapter .time { font-size:clamp(12px,3.25vw,16px) }
+  .day .sun-track i { width:43px }
+  .day:not(.guide-hero) .ribbon .scene-nav { display:flex; flex-direction:row; gap:24px; margin:0; padding:0; justify-content:center; align-items:center }
+  .day .ribbon .scene-nav .lens,.day .ribbon .scene-nav .day-player { margin:0; min-height:44px; font-size:14px; color:#184567 }
+  .day.guide-hero:is(.villa-hero,.island-hero) { min-height:0 }
+  .day.villa-hero .masthead:not(.underway) .utilities { color:var(--ink); text-shadow:none }
+  .day.villa-hero .scenery { position:relative; width:100%; height:clamp(270px,47svh,590px); clip-path:ellipse(94% 80% at 50% 20%); z-index:0 }
+  .day.villa-hero .scenery::after { display:none }
+  .day.villa-hero .day-main,.day.island-hero .day-main { position:relative; flex-direction:column; align-items:start }
+  .day.villa-hero .day-main .story { width:auto; margin:0; padding:4svh var(--gutter) 3.5svh }
+  .day.villa-hero .engraving { top:-22px; width:148px; left:-58px; opacity:.27; transform:rotate(-12deg); z-index:-1 }
+  .day.villa-hero .day-main h1#day-title { font-size:clamp(53px,13.4vw,84px); margin:.25em 0 .4em }
+  .house-facts { display:flex; flex-flow:row wrap; gap:8px 0; max-width:100%; margin:0 0 15px }
+  .house-facts li { border:none; padding:0; line-height:1.4; font-size:clamp(15px,3.9vw,18px) }
+  .house-facts li + li::before { content:'·'; margin:0 10px }
+  .house-facts li:last-child { flex-basis:100% }
+  .house-facts li:last-child::before { display:none }
+  .house-links { flex-flow:row wrap; gap:8px 22px; font-size:15px }
+  .house-links a { gap:8px; min-height:44px }
+  .print { bottom:auto; left:auto; top:0; right:5%; transform:translateY(-60%) rotate(7deg); width:clamp(127px,36vw,220px); padding:6px; box-shadow:0 12px 20px -4px #14202c40,0 2px 4px #162c3f26 }
+  .print:is(:focus-visible,:hover) { transform:translateY(-60%) rotate(3deg) }
+  .print span { font-size:clamp(13px,3.7vw,18px); padding:.5em 0 .15em }
+  .day.bay-hero .scenery img.shown { object-position:73% center }
+  .day.bay-hero .day-main { padding:0 0 10svh; align-items:center }
+  .day.bay-hero .story h1#day-title { font-size:clamp(78px,min(23vw,13svh),140px); margin:.25em 0 .36em; line-height:.88 }
+  .day.bay-hero h1#day-title em { display:block }
+  .coastline,.film-link span { font-size:12px; letter-spacing:.145em }
+  .film-link svg { height:54px; width:54px; padding:12px }
+  .day.bay-hero .voyage { left:-52%; width:151%; bottom:8% }
+  .day.island-hero .day-main .story { position:relative; width:100%; padding:clamp(18px,4svh,50px) var(--gutter) clamp(21px,4svh,48px); margin:0 }
+  .day.island-hero .day-main h1#day-title { font-size:clamp(55px,min(15.3vw,9svh),83px) }
+  .day.island-hero .day-main #day-copy { margin-top:16px; width:100%; max-width:25em; font:400 clamp(16px,4.3vw,21px)/1.38 var(--serif) }
+  .day.island-hero .engraving { position:absolute; width:36%; top:13%; right:3%; transform:rotate(8deg); margin:0 }
+  .outings { flex-direction:column; gap:4px; margin:0; transform:none; padding:0; min-height:clamp(438px,61svh,665px) }
+  .outing,.outing:first-child { justify-content:start; align-items:center; padding:0 0 0 var(--gutter); border-radius:0; flex:1 }
+  .outing:first-child { border-top-right-radius:55% 26% }
+  .outing img { transform:none; width:100%; inset:0; object-position:50% 55% }
+  .outing:nth-child(2) img { object-position:50% 27% }
+  .outing::after { background:linear-gradient(90deg,#02234ac4,transparent 87%) }
+  .outing strong { font-size:clamp(36px,9vw,56px); transform:none; width:100%; padding-right:var(--gutter); justify-content:space-between }
+  .outing:last-child strong { margin:0 }
+  .outing strong svg { width:42px; height:42px; border-radius:50%; border:1px solid white; padding:8px; background:#0122424d }
+  .villa.frame { padding-top:38px }
+  .villa.frame .intro { margin-bottom:19px; gap:12px }
+  .villa.frame .intro h2 { font-size:clamp(38px,9.7vw,60px) }
+  .villa.frame { padding-top:16px; display:flex; flex-direction:column }
+  .villa.frame .intro { display:contents }
+  .villa.frame .intro > div:first-child { margin:0 var(--gutter) 16px; display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap }
+  .villa.frame .intro > div:first-child .eyebrow { margin:0; font-size:12px; letter-spacing:.06em }
+  .villa.frame .intro > div:first-child .eyebrow svg { display:none }
+  .villa.frame .intro > div:first-child h2 { font-size:clamp(26px,7.7vw,40px) }
+  .villa.frame .intro-copy { order:2; margin:16px var(--gutter) 0; display:flex; flex-direction:column; align-items:start; gap:5px }
+  .villa.frame .intro-copy .villa-glance { margin:0; gap:8px 12px; flex-wrap:wrap; font-size:14px }
+  .villa.frame .intro .eyebrow { margin:0 0 7px }
+  .villa.frame .intro .text-link { min-height:44px; font-size:15px }
+  .day ~ .collections.frame,.day ~ .routes.frame { padding-block:32px }
+  .guide-hero ~ .collections .guide-grid { gap:4px }
+  .guide-hero ~ .collections .guide-grid a,.guide-hero ~ .collections .guide-grid a:nth-child(even) { height:100px }
+  .guide-hero ~ .collections .guide-grid strong { font-size:28px }
+}
+@media(pointer:coarse),(max-width:760px) {
+  .tour .pins .hotspot span { opacity:1; left:50%; top:100%; right:auto; transform:translate(-50%,-1px); font-size:13px; padding:3px 8px; pointer-events:none; max-width:140px; text-align:center; justify-content:center; white-space:normal }
+  .tour .pins .hotspot.before span { right:auto; left:50% }
+}
+@media(max-height:720px) and (max-width:760px) {
+  .day:not(.guide-hero) .day-main { padding-block:12svh 54px }
+  .day:not(.guide-hero) .story h1#day-title { font-size:min(17vw,9.9svh) }
+  .day:not(.guide-hero) #day-copy { margin-top:12px; font-size:15px }
+  .day .day-actions { margin-top:12px }
+  .day .ribbon { padding-bottom:4px }
+  .day .ribbon .scene-nav { margin-top:-3px }
+  .day.villa-hero .scenery { height:42svh }
+}
+@media(max-width:375px) {
+  .day .masthead .wordmark svg,.day .day-actions .visit-villa svg { display:none }
+  .day .masthead .identity { font-size:18px }
+  .day .day-actions { gap:12px }
+  .day .day-actions .visit-villa { padding:0 1em }
+  .day .masthead .top-dates { padding:0 10px }
+  .day .masthead .utilities { gap:0 }
+  .house-links { gap:6px 14px; font-size:14px }
+  .day.villa-hero .day-main h1#day-title { font-size:46px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .day *,#navigation[open] { animation:none!important; transition:none!important }
+}
+
+.day .masthead .top-dates,.day:is(.villa-hero,.island-hero) .story,.day .ribbon .chapter .time { text-shadow:none }
+.day .ribbon .scene-nav :is(.lens-label,.day-player) svg { color:#106480 }
+.day .ribbon { background:var(--foam) }
+.day .ribbon .chapter-copy { width:100% }
+.day.island-hero .masthead:not(.underway) .language button { color:var(--ink); text-decoration-color:var(--ink) }
+.day.island-hero .masthead:not(.underway) .language span { background:#09265360 }
+.day.villa-hero .masthead:not(.underway) .main-nav { margin-left:auto; margin-right:1.7vw }
+.day.villa-hero .masthead:not(.underway) :is(.utilities,.main-nav) { text-shadow:none }
+.day.villa-hero .masthead:not(.underway) .main-nav > * { text-shadow:0 1px 8px #061e3c }
+.day .masthead.underway > * { color:white }
+.day.villa-hero .day-main .story { text-shadow:none }
+#films,#golf,#diving,#dining { scroll-margin-top:16px }
+/* A second activity choice must not chase a moving anchor. Keep the photo
+   hover zoom while reserving the same hit areas across the row. */
+html[data-current="island"] { scroll-behavior:auto }
+#activities .pair-stories article:target h3 { color:#006479 }
+.route-note { font-size:.84em; font-weight:500 }
+.airport-route .route-note { flex:none }
+.courses-stay { line-height:1.5; margin:16px 0 0 }
+#activities .courses-stay a { display:flex; width:fit-content; max-width:100%; min-height:44px; align-items:center; color:var(--blue); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.24em; font-weight:650 }
+/* Keep arrival at named destinations immediate, even during a cross-page transition. */
+html:has(#rooms:target,#villa:target,#films:target,#contact:target,#live-calendar:target) { scroll-behavior:auto }
+@media(max-width:760px) {
+  .day.villa-hero .masthead:not(.underway) { background-color:var(--foam) }
+}
+.day.bay-hero .day-main .story { position:relative; z-index:1; pointer-events:auto }
+.island-hero .day-main .story .engraving { mix-blend-mode:multiply }
+@media(min-width:761px) and (max-width:1270px) {
+  .day.villa-hero .masthead:not(.underway) { background:var(--grain),var(--foam) }
+  .day.villa-hero .masthead:not(.underway) :is(.utilities,.main-nav,.main-nav > *,.language button) { color:var(--ink); text-shadow:none; text-decoration-color:var(--ink) }
+  .day.villa-hero .masthead:not(.underway) .language span { background:#09265360 }
+}
+@media(max-width:760px) {
+  .day.island-hero .day-main .story { background:var(--grain),var(--foam) }
+  .day.island-hero .outing:last-child img { object-position:35% 64% }
+  .day .masthead .top-dates { font-size:14px; min-height:44px }
+  .day .masthead .wordmark { gap:6px }
+  .day .masthead .wordmark svg { width:30px }
+  .day.villa-hero .day-main .story { width:100% }
+  .day.villa-hero .engraving { opacity:.2 }
+}
+
+/* Operator links lead off-site. Keep the booking treatment for the villa. */
+#details :is(.course-actions,.dining-actions) > a.pill,.place-actions a.pill {
+  color:inherit; background:none; border:0; border-radius:0; padding:0;
+  min-height:44px; box-shadow:none; font-size:inherit; font-weight:600;
+  text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px;
+}
+#details :is(.course-actions,.dining-actions) > a.pill { color:#0c548c }
+#details :is(.course-actions,.dining-actions) > a.pill svg,.place-actions a.pill svg { color:inherit }
+#navigation nav > .nav-link { border-bottom-color:#ffffff32 }
+@media(min-width:761px) {
+  .day .masthead .language button { min-width:44px }
+  .day.villa-hero .masthead:not(.underway) .main-nav { gap:clamp(15px,1.45vw,30px) }
+}
+@media(max-width:760px) {
+  .villa.frame .intro > div:first-child { gap:5px }
+  .villa.frame .intro > div:first-child .eyebrow { font-size:11px; letter-spacing:.045em }
+  .day .masthead .wordmark { min-height:44px }
+}
+/* Leave space for the engravings and the print before their files arrive. */
+.day .engraving, .day .print img { height:auto }
+.island-notes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(30px,5vw,80px); margin:clamp(38px,5vw,76px) 0 24px }
+.island-notes > div { padding-top:24px; border-top:1px solid #0a385b55 }
+.island-notes h3 { font:400 clamp(30px,2.8vw,45px)/1.1 var(--serif); margin:0 0 .55em; letter-spacing:-.042em }
+.island-notes p,.traffic-note { color:#274966; line-height:1.62; max-width:55ch; text-wrap:pretty }
+.island-notes .text-link { margin-top:9px; min-height:46px }
+.routes .section-title .traffic-note { grid-column:1/-1; margin-top:15px; font-size:clamp(16px,1.2vw,20px); letter-spacing:0; text-transform:none; font-weight:400 }
+@media(max-width:760px) {
+  .island-notes { grid-template-columns:1fr; gap:20px }
+  .island-notes .text-link { font-size:16px }
+  .routes .section-title .traffic-note { font-size:16px }
+}
+
+/* The same travel prints appear in the outing guide and on the map. */
+.mini-grid .island-print { width:100%; height:auto; object-fit:contain; background:#146790 }
+.atlas-photo.illustrated { background:#04294f }
+.atlas-photo.illustrated img { object-fit:cover; object-position:50% 40%; height:51%; animation:none }
+.atlas-photo.illustrated::after { background:linear-gradient(180deg, transparent 27%, #04294f70 38%, #04294f 51%) }
+#films .section-title .caption-note { display:flex; align-items:center; gap:10px; font-size:1rem; line-height:1.35 }
+#films .caption-note::before { content:'CC'; font:700 13px/1.2 system-ui,sans-serif; border:1.5px solid currentColor; padding:1px 4px; border-radius:4px }
+@media (max-width:760px) {
+  .atlas-photo.illustrated img { height:49%; object-position:50% 49% }
+  .atlas-photo.illustrated::after { background:linear-gradient(180deg, transparent 20%,#04294f 49%) }
+  .atlas-visit:has(.illustrated) .place-nav, #map-room .atlas-visit:has(.illustrated) .place-nav { margin-top:clamp(76px,13svh,112px) }
+  .more-stops .mini-grid { gap:28px }
+}
+
+/* Day choices. The sun and ink stroke stay with the selected story even when
+   another control has focus. The three small drawings are decorative. */
+.day .ribbon .chapter .time { gap:clamp(4px,.42vw,8px); font-size:clamp(13px,1vw,16px); letter-spacing:.005em }
+.day .ribbon .chapter .time .scene-mark { display:block; width:clamp(20px,1.65vw,30px); height:auto; overflow:visible; color:var(--ink); stroke-width:1.65 }
+.day .ribbon .chapter strong { position:relative; font-style:normal }
+.day .ribbon .chapter[aria-pressed=true] :is(.time,strong,.time .scene-mark) { color:#005d73 }
+.day .ribbon .chapter[aria-pressed=true] .time { font-weight:650 }
+.day .ribbon .chapter strong::after {
+  content:""; position:absolute; top:calc(100% + 4px); left:-6%; width:112%; height:6px;
+  border-top:2.5px solid; border-radius:50%; transform:scaleX(0); transform-origin:center;
+}
+.day .ribbon .chapter[aria-pressed=true] strong::after { transform:scaleX(1) }
+.day .ribbon .chapter:focus-visible { outline:3px solid #07657c; outline-offset:4px; border-radius:14px }
+.day .ribbon .chapter:is(:focus-visible,:hover) .scene-mark { color:#a14e11 }
+.day .ribbon .chapter[data-waiting] .time { text-decoration:underline dotted; text-underline-offset:4px }
+@media(max-width:760px) {
+  .day .ribbon .chapter .time { font-size:clamp(12px,3.45vw,16px); gap:4px }
+  .day .ribbon .chapter .time .scene-mark { width:clamp(18px,5vw,23px) }
+  .day .ribbon .chapter strong::after { top:calc(100% + 3px) }
+}
+@media(max-width:355px) {
+  .day .ribbon .chapter .time { gap:3px; letter-spacing:-.015em }
+  .day .ribbon .chapter .time .scene-mark { width:16px }
+  .day .ribbon .chapter strong { font-size:22px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .day .ribbon .chapter strong::after { transition:transform .36s var(--ease) }
+  .chapter:is(:hover,:focus-visible,.gesture) .putt { animation:putt .86s ease-in-out }
+  .chapter:is(:hover,:focus-visible,.gesture) .pool-wake { animation:ripple .86s ease-in-out }
+  .chapter:is(:hover,:focus-visible,.gesture) :is(.fork,.knife) { transform-origin:50% 94%; transform-box:fill-box; animation:toast .72s ease-in-out }
+  .chapter .knife { --tilt:10deg }
+  @keyframes putt { 0% { transform:translate(-2px,-1px) } 56% { transform:translate(7.3px,0) } 70%,78% { opacity:0; transform:translate(7.3px,1px) } 79% { opacity:0; transform:translate(-1px,0) } }
+  @keyframes ripple { 27% { transform:translate(2px,-2px) } 65% { transform:translate(-2px,1px) } }
+  @keyframes toast { 32% { transform:rotate(var(--tilt,-10deg)) translateY(-2px) } 66% { transform:rotate(0) translateY(1px) } }
+}
+
+/* The place directory is a short guest list on desktop, a sheet over the map on phones. */
+.place-choice .browse-places { width:100%; min-height:46px; border-radius:40px; background:#042751d9; color:white; border:1px solid #fff9 }
+.place-choice .browse-places span { min-height:44px; max-width:none; background:none; padding:6px 8px; font-size:15px; gap:10px; line-height:1.2 }
+.place-choice .browse-places span::after { flex:none }
+.place-choice .browse-places:focus-visible { outline:3px solid #ffdb93; outline-offset:3px }
+.atlas-photo { background:radial-gradient(ellipse at 80% 5%,#067281,#052e58 69%) }
+#place-picker {
+  position:fixed; inset:var(--panel-top,14px) auto auto var(--panel-left,14px); margin:0;
+  width:min(390px,calc(100vw - 28px)); max-height:calc(100vh - 28px); max-height:calc(100dvh - 28px);
+  background:var(--grain),var(--foam); color:var(--ink); border-radius:24px;
+  box-shadow:0 16px 60px #001a3c55; overflow:hidden;
+}
+#place-picker[open] { display:flex; flex-direction:column }
+#place-picker::backdrop { background:#001c3c64; backdrop-filter:blur(3px) }
+.picker-head { display:flex; align-items:center; gap:8px; justify-content:space-between; padding:14px 14px 10px 22px; flex:none }
+.picker-head h3 { font:400 30px/1.05 var(--serif); letter-spacing:-.045em; margin:0 }
+.picker-head button { width:44px; height:44px; flex:none; border:1px solid #052e583d; border-radius:50% }
+.picker-head svg { width:23px; height:23px }
+.picker-list { padding:0 10px 12px; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scroll-padding:8px }
+.picker-list button {
+  width:100%; min-height:53px; display:grid; grid-template-columns:40px 1fr 18px; gap:12px;
+  padding:6px 12px; text-align:left; font:500 16px/1.25 system-ui,sans-serif;
+  border-radius:14px; color:inherit;
+}
+.picker-list img { grid-area:1 / 1; width:40px; height:40px; object-fit:cover; border-radius:50%; background:#0b4662 }
+.picker-list span { grid-area:1 / 2; overflow-wrap:anywhere }
+.picker-list button[aria-current=true] { background:#cfe8e8; color:#003f55; font-weight:650 }
+.picker-list button[aria-current=true]::after {
+  content:""; grid-area:1 / 3; width:13px; height:7px; border:solid currentColor; border-width:0 0 2.5px 2.5px; transform:rotate(-45deg) translateY(-2px)
+}
+#place-picker button:focus-visible { outline:3px solid #09647d; outline-offset:-3px }
+@media(hover:hover) {
+  .place-choice .browse-places:hover { background:#063663; border-color:white }
+  #place-picker button:hover { background:#e2ebeb }
+  #place-picker button[aria-current=true]:hover { background:#b8dcdf }
+}
+@media(max-width:680px) {
+  #place-picker { width:100%; inset:auto 0 0; border-radius:24px 24px 0 0; padding-bottom:env(safe-area-inset-bottom); max-height:92vh; max-height:92dvh }
+  .picker-list button { min-height:54px; gap:10px; padding-inline:10px }
+  .picker-head { gap:6px; padding-inline:18px 12px }
+  .picker-head h3 { font-size:clamp(25px,7.4vw,30px) }
+  .place-choice .browse-places span { font-size:14px; gap:7px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #place-picker[open] { animation:places-in .24s var(--ease) both }
+  @keyframes places-in { from { opacity:0; transform:translateY(13px) } to { opacity:1; transform:none } }
+}
+@media(forced-colors:active) {
+  .day .ribbon .chapter[aria-pressed=true] strong { text-decoration:underline 3px; text-underline-offset:4px }
+  #place-picker button[aria-current=true] { border:2px solid Highlight }
+}
+html:not(.map-ready) :is(.place-nav,.atlas-tools,.landmark,.day-player,.lens,[data-map],.atlas-mode),
+html:not(.stay-ready) :is(.calendar-toggle,.hamburger,.language,#story-action,.chapters,.opens-gallery,.tour-controls) { visibility:hidden }
+@media(scripting:none) {
+  .day :is(.language,.hamburger,.chapters,.scene-nav,#story-action), .tour,.calendar-toggle, .atlas-tools,.atlas-mode,.place-nav { display:none!important }
+  .villa.frame .intro-copy, .day .ribbon { order:initial }
+  .day .ribbon { min-height:62px }
+  .villa .intro-copy { display:block }
+}
+html:not(.stay-ready) .guide-grid img:not([src]) { visibility:hidden }
+html:not(.stay-ready) .day:not(.guide-hero) .ribbon { min-height:65px }
+/* Let tablet columns shrink independently of the photo's intrinsic proportions.
+   Spanish villa details can use the whole free column, then wrap as a group. */
+@media(min-width:761px) {
+  .frame.split { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .frame.split > img { min-width:0; min-height:clamp(370px,39vw,820px); max-height:none; aspect-ratio:auto; align-self:stretch; object-fit:cover }
+  .frame.split > div { min-width:0; overflow-wrap:anywhere }
+  .villa .intro { flex-wrap:wrap; column-gap:20px; row-gap:14px }
+  .villa .intro-copy { max-width:100%; align-self:center }
+  .villa .intro-copy .villa-glance { flex-wrap:wrap; row-gap:8px }
+  #rooms .room-panel > * { min-width:0 }
+}
+@media(min-width:761px) and (max-width:980px) {
+  .frame.split > div { padding:34px 4vw }
+  .frame.split h2 { font-size:clamp(36px,4.3vw,42px) }
+}
+/* Keep the terrace table framed in portrait crops. */
+#dining.split img { object-position:14% 71% }
+@media (max-height:500px) and (min-width:761px) {
+  .day:not(.guide-hero) .day-main { padding-block:24px 56px }
+  .day:not(.guide-hero) h1#day-title { font-size:clamp(52px,13svh,68px) }
+  .day:not(.guide-hero) #day-copy { margin-top:12px; font-size:16px; line-height:1.35; max-width:31em }
+  .day:not(.guide-hero) .day-actions { margin-top:12px }
+}
+html:not(.stay-ready) :is(.main-nav [data-photos],.room-tabs) { visibility:hidden }
+@media(scripting:none) {
+  img[data-src],.main-nav [data-photos],.room-tabs,.room-panel .text-link[href*="#gallery"] { display:none!important }
+  noscript:has(>img) { display:contents }
+  #rooms .room-panel[hidden] { display:grid!important }
+  #rooms .room-panel + .room-panel { margin-top:16px }
+  .frame.split noscript img { min-width:0; align-self:stretch; width:100%; height:100%; border-radius:0; object-fit:cover }
+  .frame.split.reverse noscript img { order:2 }
+  .pair-stories noscript img { width:100%; aspect-ratio:1.45; object-fit:cover }
+}
+@media(scripting:none) and (max-width:760px) {
+  .frame.split.reverse noscript img { order:0 }
+  .frame.split noscript img { aspect-ratio:1.18; height:auto }
+}
+
+/* A plain, full language name. The link works before JavaScript arrives. */
+.day .masthead .quick-lang {
+  display:inline-flex; visibility:visible; align-items:center; min-width:44px; min-height:44px;
+  padding:0 5px; gap:7px; white-space:nowrap; font:600 clamp(15px,1.04vw,18px)/1.1 'Segoe UI',sans-serif;
+  letter-spacing:0; text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px;
+  text-decoration-color:currentColor; text-shadow:inherit
+}
+.day .masthead .quick-lang::before {
+  content:""; width:17px; height:17px; flex:none; background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h17l-4-4M21 16H4l4 4'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.day .masthead .quick-lang:is(:focus-visible,:hover) { text-decoration-thickness:2px }
+@media(max-width:760px) {
+  .day .masthead .quick-lang { font-size:14px; padding:0 5px }
+}
+@media(max-width:435px) {
+  .day .masthead .quick-lang::before { display:none }
+  .day .masthead .quick-lang { padding:0 6px }
+  .day .masthead .top-dates { padding-inline:11px }
+  .day .masthead .utilities { gap:1px }
+}
+@media(max-width:378px) {
+  .day .masthead .wordmark svg { display:none }
+  .day .masthead .wordmark .identity { font-size:clamp(15px,4.75vw,18px) }
+  .day .masthead .utilities { gap:0 }
+  .day .masthead .quick-lang { padding:0 5px; font-size:13.5px }
+  .day .masthead .top-dates { padding-inline:10px; font-size:13px }
+}
+@media(max-width:340px) {
+  .day .masthead .wordmark .identity { font-size:15px }
+  .day .masthead .top-dates { padding-inline:8px }
+  .day .masthead .quick-lang { padding:0 4px }
+}
+
+/* Tour. Keep the plus and the entire name on one focusable, tappable surface. */
+.tour .tour-stage .pins { isolation:isolate }
+.tour .pins .hotspot,.tour .pins .hotspot:is(:hover,:focus-visible) {
+  display:inline-flex; position:absolute; width:max-content; max-width:none; height:44px;
+  padding:0 13px 0 4px; transform:none; gap:7px; border-radius:40px;
+  color:white; background:#032954eF; border:1px solid #ffffffbf; box-shadow:0 2px 12px #00162a4d;
+  text-align:center; text-shadow:none; touch-action:manipulation
+}
+.tour .pins .hotspot.before { flex-direction:row-reverse; padding:0 4px 0 13px }
+.tour .pins .hotspot svg {
+  width:34px; height:34px; background:var(--foam); border-radius:50%; padding:8px;
+  color:var(--ink); stroke-width:2; pointer-events:none
+}
+.tour .pins .hotspot span,.tour .pins .hotspot.before span {
+  position:static; display:block; opacity:1; transform:none; translate:none; line-height:1.2;
+  min-height:0; max-width:none; padding:0; white-space:nowrap; background:none; color:inherit;
+  font-size:15px; font-weight:600; letter-spacing:0; pointer-events:auto
+}
+.tour .pins .hotspot:is(:hover,:focus-visible) { background:#004d64; border-color:white }
+.tour .pins .hotspot:is(:hover,:focus-visible) svg { background:#ffdfa7 }
+.tour .pins .view-links {
+  position:absolute; inset:auto 0 0; display:flex; align-items:end; justify-content:flex-end;
+  gap:clamp(8px,1.4vw,24px); padding:0 clamp(16px,4vw,74px) clamp(16px,2.6vw,38px); pointer-events:none
+}
+.view-links::before { content:""; position:absolute; inset:-55px 0 0; z-index:-1; background:linear-gradient(transparent,#00192b80); pointer-events:none }
+.view-links .view-link {
+  flex:0 1 auto; box-sizing:border-box; max-width:48%; min-height:48px; padding:4px 12px 4px 5px;
+  border-radius:10px; background:#032448da; border:1px solid #ffffff75; color:white;
+  font-size:15px; font-weight:600; text-align:left; line-height:1.15; gap:10px; pointer-events:auto
+}
+.view-link img { flex:none; width:58px; height:44px; object-fit:cover; border:2px solid #fffdf6; border-radius:4px; rotate:-3deg; box-shadow:0 1px 6px #00152f66 }
+.view-link svg { flex:none; width:18px; height:18px; color:#ffe1b0 }
+.view-link:is(:hover,:focus-visible) { background:#082f51; border-color:white }
+.villa .tour .pins button:focus-visible { outline:3px solid #ffdfa7; outline-offset:3px; box-shadow:0 0 0 7px #032954 }
+@media(max-width:760px) {
+  .tour .pins .hotspot span,.tour .pins .hotspot.before span { font-size:14px }
+  .tour .pins .view-links { justify-content:center; padding:0 10px 13px; gap:8px }
+  .view-links .view-link { gap:7px; padding:4px 8px 4px 4px; min-height:48px; font-size:14px; flex:auto; max-width:210px }
+  .view-link img { width:44px; height:37px }
+  .view-link svg { width:16px; height:16px }
+}
+@media(max-width:365px) {
+  .tour .pins .hotspot span,.tour .pins .hotspot.before span { font-size:13px }
+  .view-links .view-link { font-size:13px; gap:5px; padding-right:7px }
+  .view-link img { width:36px; height:34px }
+  .view-link svg { width:14px; height:14px }
+}
+
+/* The area toggle stays inside the street map, independent of the local guide. */
+.map-range {
+  position:absolute; z-index:2; right:10px; top:10px; min-height:44px; color:#032b51;
+  padding:8px 16px; border-radius:28px; font-size:14px; line-height:1.2; font-weight:650;
+  box-shadow:0 2px 8px #07315a38; border:1px solid #07315a22; background:#fffef8
+}
+.map-range:is(:hover,:focus-visible) { background:#e4f6f5 }
+.coast-pin::before {
+  content:""; position:absolute; z-index:-1; top:calc(50% - 1px); left:50%; width:var(--stem); height:2px;
+  transform:rotate(var(--bearing)); transform-origin:left center; background:#003251; box-shadow:0 0 0 1px #ffffffe0;
+  pointer-events:none
+}
+.coast-pin span { position:relative; width:36px; height:36px }
+/* The disk stays round. The entire 44px square, including the rim, is clickable. */
+.coast-pin { border-radius:0 }
+.coast-pin span,.coast-pin span * { pointer-events:none }
+.coast-pin:focus-visible { outline:3px solid #00284e; outline-offset:3px }
+#map-room { overflow-anchor:none; overscroll-behavior:contain }
+@media(min-width:851px) {
+  /* Keep the map anchored when a longer description changes the card height. */
+  #map-room { padding-block:clamp(16px,3svh,36px) }
+  #map-room .atlas { margin-block:0 }
+  .atlas-core .water:has(.streets:not([hidden])) { align-self:start; height:clamp(460px,75svh,880px) }
+}
+.coast-pin svg { width:21px; height:21px; stroke-width:1.65; pointer-events:none }
+.coast-pin:is(:hover,:focus-visible) span { box-shadow:0 0 0 3px white,0 0 0 5px #034969 }
+@media(prefers-reduced-motion:no-preference) {
+  .tour .pins .hotspot { animation:pin-up .32s .08s var(--ease) both }
+  .tour .pins .hotspot:nth-child(2) { animation-delay:.14s }
+  .tour .pins .hotspot:nth-child(3) { animation-delay:.19s }
+  .view-links .view-link { animation:pin-up .36s .14s var(--ease) both }
+  .view-links .view-link:last-child { animation-delay:.2s }
+  .view-link img, .tour .pins .hotspot svg, .day .masthead .quick-lang::before { transition:transform .4s var(--ease),background-color .2s }
+  .view-link:is(:focus-visible,:hover) img { transform:translateY(-5px) rotate(7deg) scale(1.1) }
+  .tour .pins .hotspot:is(:focus-visible,:hover) svg { transform:rotate(90deg) }
+  .day .masthead .quick-lang:is(:hover,:focus-visible)::before { transform:rotate(180deg) }
+  @keyframes pin-up { from { opacity:0; translate:0 6px } to { opacity:1; translate:0 0 } }
+}
+@media(forced-colors:active) {
+  .view-links .view-link,.tour .pins .hotspot { border:2px solid ButtonText }
+  .coast-pin[aria-pressed=true] span { outline:3px solid Highlight }
+}
+.reserve .manager-credit { display:block; font-size:.76rem; letter-spacing:.06em; line-height:1.55; margin-bottom:6px }
+.reserve .manager-credit a { text-decoration:underline; text-underline-offset:3px; color:inherit; overflow-wrap:anywhere }
+

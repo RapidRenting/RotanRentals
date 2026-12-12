@@ -1,0 +1,68 @@
+/* The two original films are vertical. Keep their subjects and native controls in frame. */
+#films { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.96fr); align-items:start; gap:clamp(28px,5vw,90px) }
+#films .section-title { padding-top:clamp(20px,6svh,70px); margin:0 }
+#films .section-title h2 { font-size:clamp(46px,5.15vw,94px); line-height:1.02; text-wrap:balance }
+#films .section-title p:not(.eyebrow) { margin-top:24px; max-width:30ch }
+#films .films { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(22px,3vw,58px) }
+.films article { min-width:0; width:min(100%,38svh,373px); justify-self:center }
+.films article:last-child { margin-top:clamp(26px,5svh,74px) }
+/* Protect the 478 × 850 file at large window sizes. Reserve the space before
+   playback, keep native controls and allow fullscreen at the guest's request. */
+@media(min-width:991px) {
+  .films article:last-child { max-width:310px }
+}
+@media(min-resolution:1.5dppx) and (min-width:621px) {
+  .films article:first-child { max-width:288px }
+  .films article:last-child { max-width:244px }
+}
+.island-film { position:relative; isolation:isolate; margin:0 0 22px; scroll-margin-block:20px }
+.films .island-film video { display:block; margin:0; width:100%; height:auto; aspect-ratio:9/16; object-fit:contain; background:#032445; border-radius:12px }
+.films .island-film video:not([controls]) { object-fit:cover }
+.films :is(video:not([controls]),.film-play) { border-radius:clamp(50px,7vw,132px) 18px 18px 18px }
+.films article:nth-child(2) :is(video:not([controls]),.film-play) { border-radius:18px clamp(50px,7vw,132px) 18px 18px }
+.films .island-film video:fullscreen { width:100%; height:100%; border-radius:0 }
+.films video::cue { font-family:system-ui,sans-serif; background:rgba(1,22,44,.85); color:#fff }
+.film-play { position:absolute; z-index:1; inset:0; width:100%; height:100%; display:flex; align-items:flex-end; justify-content:space-between; padding:clamp(16px,1.6vw,29px); color:white; background:linear-gradient(to top,#001b3dcc,transparent 31%); overflow:hidden }
+.film-play .film-circle { flex:none; display:grid; place-items:center; width:58px; height:58px; border-radius:50%; border:1px solid #fff; background:#06244f8f; color:white; backdrop-filter:blur(8px) }
+.film-circle svg { width:27px; height:27px; margin-left:2px }
+.film-play .film-caption { display:flex; gap:8px; align-items:center; margin-bottom:13px; line-height:1.45; font-size:1rem; font-weight:600; text-shadow:0 2px 6px #012440 }
+.film-duration { font-variant-numeric:tabular-nums; font-weight:500; padding-left:10px; border-left:1px solid #ffffff80 }
+.film-play:focus-visible { outline:solid 3px var(--blue); outline-offset:5px }
+.films .film-error { font-size:16px; margin-top:12px; color:var(--ink) }
+.film-error a { text-decoration:underline; text-underline-offset:3px; color:var(--blue); min-height:44px }
+.films .film-language { display:block; text-transform:uppercase; letter-spacing:.14em; font-size:.825rem; font-weight:650; margin-bottom:10px; color:var(--blue) }
+#films article h3 { font-size:clamp(29px,2.5vw,42px); line-height:1.07; text-wrap:balance }
+#films article p:not(.eyebrow) { font-size:clamp(1rem,1.09vw,1.15rem); margin-top:10px; line-height:1.5 }
+@media(max-width:990px) {
+  #films { display:block }
+  #films .section-title { padding-top:0; margin-bottom:26px }
+  #films .section-title h2 { font-size:clamp(36px,7.2vw,54px) }
+  #films .section-title p:not(.eyebrow) { margin-top:12px; max-width:56ch }
+  .films article { width:min(100%,35svh,358px) }
+  .films article:last-child { margin-top:0 }
+}
+@media(max-width:620px) {
+  #films .films { grid-template-columns:minmax(0,1fr); gap:40px }
+  .films article { width:min(100%,360px); display:flex; flex-direction:column }
+  .island-film { width:min(100%,max(228px,37svh)); margin:0 auto 20px }
+  #films .section-title h2 { font-size:clamp(35px,10.2vw,50px) }
+  .films :is(video:not([controls]),.film-play) { border-top-left-radius:28% 16% }
+  .films article:nth-child(2) :is(video:not([controls]),.film-play) { border-top-right-radius:28% 16% }
+  .film-play .film-circle { width:52px; height:52px }
+}
+@media(max-height:560px) and (orientation:landscape) {
+  .films article { width:min(100%,296px) }
+  .island-film { width:min(100%,max(182px,43svh)); margin-inline:auto }
+  .film-play { padding:12px }
+  .film-play .film-circle { width:48px; height:48px }
+  .film-play .film-caption > span:first-child { display:none }
+  .film-duration { padding:0; border:none }
+}
+@media(max-width:620px) and (min-resolution:2dppx) {
+  .island-film { max-width:288px }
+  .films article:last-child .island-film { max-width:246px }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .film-play .film-circle { transition:transform .35s var(--ease),background .35s ease }
+  .film-play:hover .film-circle { transform:scale(1.09); background:#032750d9 }
+}

@@ -1,0 +1,289 @@
+/* Pearl Court • Let the photographs run to the edge of the water. */
+:root { --foam:#f7faf9; --sun:#ffdfa1; --sea:#063761; --reading:min(calc(100% - 2 * var(--gutter)),1580px) }
+html { scroll-padding-top:76px }
+.day { --bar:clamp(76px,10svh,100px); z-index:4; padding-top:var(--bar); background:#04294f }
+.day .masthead { position:fixed; inset:0 0 auto; width:100%; margin:0; padding-inline:max(4.3vw,(100% - 1720px) / 2); color:white; z-index:10 }
+.day .masthead.underway { background:#042953; box-shadow:0 1px 0 #e1f9ff27; height:66px }
+.day .masthead .top-dates { border:0; background:var(--paper); color:var(--ink) }
+.day .masthead .top-dates:is(:hover,:focus-visible) { background:var(--sun) }
+.day .masthead .nav-link,.day .identity { text-shadow:0 1px 10px #00265080 }
+.day .scenery { height:100%; mask-image:none }
+.day .scenery img.shown { animation:none; opacity:1; transform:none; filter:none }
+.day .scenery img[data-scene="0"] { object-position:65% 55% }
+.day .scenery img[data-scene="1"] { object-position:52% 59% }
+.day .scenery img[data-scene="2"] { object-position:50% 54% }
+.day:not(.guide-hero)::before,.day.guide-hero::before {
+  background:linear-gradient(to bottom,#042652c7 0%,#0427513a 14%,transparent 26% 55%,#01265156 72%,#012650eb 89%,#04294f 100%)
+}
+.day:not(.guide-hero)::after,.day.guide-hero::after {
+  background:linear-gradient(83deg,#001f49d4,#01264a92 30%,#05234514 61%,transparent 76%)
+}
+.day[data-scene="2"]::before { background:linear-gradient(#190e2c9e,transparent 26% 48%,#0d274945 66%,#04294ff5 91%) }
+.day:not(.guide-hero) .day-main { padding-block:6svh 4svh; align-items:center }
+.day .day-main .story { width:min(100%,690px); padding:0 }
+.day:not(.guide-hero) h1,.day.guide-hero h1 {
+  margin:0 0 .15em -.035em; font-size:clamp(90px,min(12.4vw,19.5svh),224px);
+  line-height:.92; letter-spacing:-.058em; text-shadow:0 2px 26px #00163843
+}
+.day:not(.guide-hero) h1 span,.day.guide-hero h1 span {
+  font-size:.37em; font-family:Georgia,'Times New Roman',serif; font-style:italic;
+  line-height:1.15; margin:0 0 .075em .1em; letter-spacing:-.04em; color:#fff4da
+}
+.day:not(.guide-hero) h1 em,.day.guide-hero h1 em { font:inherit; color:white; letter-spacing:inherit }
+.day[data-scene="2"]:lang(es) h1 { font-size:clamp(74px,min(10.8vw,17.5svh),202px) }
+.day:not(.guide-hero) #day-copy,.day.guide-hero #day-copy { max-width:24em; font-size:clamp(18px,1.4vw,24px); line-height:1.5; text-wrap:pretty; text-shadow:0 1px 8px #0320409c }
+.day.guide-hero { min-height:84svh }
+.day.guide-hero .day-main { padding:10svh 0 calc(7svh + var(--sail)) }
+.day.guide-hero .story h1 { margin-top:.23em; font-size:clamp(76px,min(11vw,17svh),192px) }
+.day.bay-hero .story h1 { font-size:clamp(76px,min(10vw,16svh),164px) }
+.day.guide-hero .eyebrow { text-transform:none; letter-spacing:.025em; font-size:1rem; font-weight:500 }
+.day.guide-hero .eyebrow svg { display:none }
+.day.guide-hero .guide-shortcuts { flex-wrap:wrap; row-gap:8px }
+.day .shore { height:clamp(55px,9svh,116px); overflow:visible }
+.day .shore path:first-child { opacity:.15 }
+.day .shore path:nth-child(2) { opacity:.24; fill:#9addf0 }
+
+/* A low arc tracks the sun between the three stories. */
+.ribbon { --track:28px; padding:8px 0 clamp(62px,9.5svh,128px) }
+.ribbon-inner { gap:clamp(24px,5vw,86px) }
+.ribbon .chapters { position:relative; gap:0; align-items:end; padding:0 }
+.sun-track { position:absolute; pointer-events:none; inset:0 0 auto; height:var(--track) }
+.sun-track svg { position:absolute; width:100%; height:100%; overflow:visible; stroke:#d2f4ff94; stroke-width:1.2 }
+.sun-track path { vector-effect:non-scaling-stroke }
+.sun-track i,.chapter-copy::before { position:absolute; display:block; content:''; border-radius:100%; transform:translate(-50%,-50%) }
+.sun-track i { z-index:2; width:13px; height:13px; background:#ffe1a0; left:calc(100% / 6); top:45%; box-shadow:0 0 14px #ffc068bd,0 0 0 6px #ffcb5c24,0 0 0 7px #ffeca657 }
+[data-scene="1"] .sun-track i { left:50%; top:8.33% }
+[data-scene="2"] .sun-track i { left:calc(500% / 6); top:45% }
+.chapter-copy::before { width:7px; height:7px; background:#bedee7; left:50%; top:calc(var(--track) * .45) }
+.chapter:nth-of-type(2) .chapter-copy::before { top:calc(var(--track) / 12) }
+.ribbon .chapter { min-width:0; justify-content:center; padding:calc(var(--track) + 3px) 4px 4px; border-radius:4px; text-align:center; align-items:center; background:none; border:0; box-shadow:none; gap:0; isolation:auto; color:#fff }
+.ribbon .chapter-copy { display:flex; flex-direction:column; align-items:center; gap:3px }
+.ribbon .chapter strong { font-size:clamp(31px,2.7vw,54px); font-weight:400; letter-spacing:-.04em; line-height:1.06 }
+.ribbon .chapter .time { font-size:clamp(13px,1vw,18px); letter-spacing:.025em; text-transform:none; font-weight:500; display:flex; color:#e6f4ff }
+.ribbon .chapter .time svg { display:none }
+.ribbon .chapter[aria-pressed=true] .time { color:#fff5d7 }
+.ribbon .chapter[aria-pressed=true] strong { color:var(--sun) }
+.day:not(.guide-hero) .scene-nav { gap:14px; padding-top:var(--track); align-items:center; justify-content:center }
+.day .scene-nav .lens,.ribbon .day-player { position:static; flex-direction:row; transform:none; aspect-ratio:auto; border:none; background:none; width:auto; min-height:46px; padding:0 6px; border-radius:4px; color:white; box-shadow:none; font-size:15px; white-space:nowrap }
+.day .scene-nav .lens-label { position:static; font-size:inherit; line-height:1.3; gap:7px }
+.day .scene-nav .lens-label svg { display:block; height:1.3em; width:1.3em }
+.day .scene-nav .round { background:none; border-color:#f0fbff73; height:44px; width:44px }
+.ribbon .day-player svg { width:1.1em; height:1.1em }
+@media (hover:hover) {
+  .ribbon .chapter:hover strong,.day .scene-nav button:hover { color:var(--sun) }
+  .ribbon .chapter:hover strong { translate:0 -2px }
+}
+@media (min-width:761px) and (max-width:1100px) {
+  .day:not(.guide-hero) .scene-nav { flex-direction:column; gap:0; padding-top:0; align-items:start }
+  .ribbon .chapter strong { font-size:30px }
+  .day .scene-nav .round { display:none }
+}
+@media (max-width:760px) {
+  :root { --gutter:clamp(18px,5.3vw,34px) }
+  html { scroll-padding-top:65px }
+  .day { --bar:70px }
+  .day .masthead { padding-inline:var(--gutter); gap:7px }
+  .day .masthead.underway { height:60px }
+  .day .masthead .top-dates { display:inline-flex; padding:0 15px; font-size:14px }
+  .day .masthead .utilities { gap:7px }
+  .day .masthead .hamburger { margin-right:-4px; width:44px; height:44px; background:none; border-color:transparent }
+  .day:not(.guide-hero) .scenery,.day.guide-hero .scenery { height:71%; mask-image:linear-gradient(black 75%,transparent) }
+  .day .scenery img[data-scene="0"] { object-position:79% center }
+  .day .scenery img[data-scene="1"] { object-position:56% center }
+  .day .scenery img[data-scene="2"] { object-position:77% center }
+  .day:not(.guide-hero)::before,.day.guide-hero::before,.day[data-scene="2"]::before {
+    background:linear-gradient(#001d4bc9,transparent 16% 30%,#00254e55 40%,#02234cbd 55%,#04294f 70%)
+  }
+  .day:not(.guide-hero)::after,.day.guide-hero::after { background:linear-gradient(32deg,#021c3e69 0%,transparent 58%) }
+  .day:not(.guide-hero) .day-main { align-items:end; padding:clamp(130px,24svh,300px) 0 clamp(24px,4.2svh,50px) }
+  .day:not(.guide-hero) h1,.day.guide-hero .story h1 { font-size:clamp(76px,min(22.4vw,11.9svh),136px); line-height:.95; margin:0 0 .15em -.036em }
+  .day[data-scene="2"]:lang(es) h1,.day.bay-hero .story h1 { font-size:clamp(48px,min(16.5vw,9.5svh),123px) }
+  .day:not(.guide-hero) h1 span,.day.guide-hero h1 span { font-size:.44em }
+  .day:not(.guide-hero) #day-copy,.day.guide-hero #day-copy { max-width:28em; line-height:1.43; min-height:0; font-size:clamp(16px,4vw,20px) }
+  .day.guide-hero { min-height:91svh }
+  .day.guide-hero .day-main { padding-block:clamp(168px,28svh,320px) calc(50px + 5svh); align-items:end }
+  .day.guide-hero .day-main .eyebrow { margin:0 0 18px }
+  .day .day-actions,.day.guide-hero .guide-shortcuts { column-gap:clamp(15px,5.1vw,30px); margin-top:20px }
+  .day .day-actions .visit-villa,.day .day-actions #story-action,.day.guide-hero .guide-shortcuts a { font-size:clamp(14px,3.85vw,17px) }
+  .day .day-actions .pill,.day.guide-hero .pill { min-height:46px; padding:0 1.2em }
+  .day .shore { height:clamp(36px,5.4svh,59px) }
+  .ribbon { --track:22px; padding:8px 0 clamp(31px,4.5svh,59px) }
+  .ribbon-inner { width:calc(100% - 22px) }
+  .ribbon .chapter { padding-top:calc(var(--track) + 4px) }
+  .ribbon .chapter .time { font-size:clamp(12px,3.35vw,16px); letter-spacing:.01em }
+  .ribbon .chapter strong { font-size:clamp(25px,7vw,38px) }
+  .day:not(.guide-hero) .scene-nav { padding:7px 0 0; gap:24px }
+  .day .scene-nav .day-player,.day .scene-nav .lens { font-size:14px; font-weight:500 }
+  .day .scene-nav .lens-label { font-weight:500 }
+}
+@media (max-width:410px) {
+  .day .masthead { padding-inline:12px 7px }
+  .day .masthead .utilities { gap:3px }
+  .day .masthead .wordmark { font-size:17px }
+  .day .masthead .top-dates { padding-inline:11px }
+  .day .day-actions .pill { padding-inline:15px }
+  .day .day-actions { gap:18px }
+}
+@media (max-width:355px) {
+  .day .masthead .wordmark { font-size:15px }
+  .day .masthead .wordmark svg,.day .day-actions .visit-villa svg,.day .quick-lang svg { display:none }
+  .day .masthead .top-dates { padding-inline:9px; font-size:13px }
+  .day .day-actions { gap:12px }
+  .day:not(.guide-hero) .scene-nav { gap:12px }
+  .day .scene-nav .day-player,.day .scene-nav .lens { font-size:13px }
+}
+@media (max-width:760px) and (max-height:749px) {
+  .day:not(.guide-hero) .day-main { padding-block:16svh 20px }
+  .day:not(.guide-hero) h1 { font-size:clamp(64px,min(21vw,11svh),81px) }
+  .day:not(.guide-hero) #day-copy { font-size:15.5px }
+  .day .day-actions { margin-top:13px }
+  .ribbon { --track:18px; padding-bottom:25px }
+  .ribbon .chapter strong { font-size:24px }
+  .day:not(.guide-hero) .scene-nav { padding-top:3px }
+}
+
+/* Unframed photographs and a separate, always legible tour control strip. */
+.villa.frame,.frame.collections,.frame#rooms,.frame.split { width:100% }
+.villa .intro,.villa .tour-tools,.villa .stops,.collections .section-title,#rooms > :is(.section-title,.room-tabs,.editor-note,.amenities) { width:var(--reading); margin-inline:auto }
+.villa.frame { padding-top:clamp(32px,4vw,76px); padding-bottom:0 }
+.villa .intro { align-items:center; margin-bottom:clamp(28px,3.5vw,60px); gap:28px }
+.villa .intro h2 { font-size:clamp(49px,5.7vw,99px); letter-spacing:-.055em }
+.intro-copy .villa-glance { color:var(--ink); margin-bottom:9px; font-weight:600 }
+.intro-copy .villa-glance svg { color:#1166a4 }
+.intro-copy .villa-glance li+li::before { background:#32729348 }
+.villa .intro-copy p { text-wrap:pretty }
+.villa .tour .tour-stage { height:clamp(480px,min(62vw,73svh),1160px); border-radius:0; box-shadow:none }
+.tour .tour-stage::before { content:none }
+.tour .pins .hotspot { width:46px; height:46px; box-shadow:none; border:none; background:radial-gradient(circle,white 0 46%,#00274966 49% 50%,#ffffff66 51% 60%,transparent 62%) }
+.tour .pins .hotspot svg { color:var(--ink); width:19px; height:19px }
+.tour .pins .hotspot:is(:hover,:focus-visible) { background:var(--sun) }
+.tour .pins .hotspot span { opacity:0; pointer-events:none; background:var(--night); left:calc(100% + 8px) }
+.tour .pins .hotspot.before span { left:auto; right:calc(100% + 8px) }
+.tour .pins .hotspot:is(:hover,:focus-visible) span { opacity:1 }
+.tour-tools { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-block:18px }
+.tour-tools .tour-gallery,.tour-tools .tour-controls { position:static; box-shadow:none; transform:none; color:var(--ink); border:0; background:none; padding:0; border-radius:3px; gap:14px }
+.tour-tools .tour-gallery { min-height:46px; font-size:16px; font-weight:600; color:#0c4c91; gap:8px }
+.tour-tools .tour-controls .round { color:#0b417e; border:1px solid #8aaccb; background:none; width:46px; height:46px }
+.tour-tools .tour-controls .round:is(:hover,:focus-visible) { color:white; background:#093771 }
+.tour-tools .tour-caption { display:flex; flex-direction:row-reverse; align-items:center; justify-content:center; gap:15px; font-size:23px; min-width:196px }
+.tour-tools .tour-caption strong { font:400 1.18em/1 var(--serif); letter-spacing:-.03em }
+.tour-tools .tour-caption span { font-size:13px; color:#0b5592; letter-spacing:.06em }
+.villa .tour .stops { margin-top:0; gap:clamp(8px,1.2vw,22px) }
+.villa .tour .stops .stop { border:0; border-radius:0; gap:10px; min-width:0; font-weight:500 }
+.villa .tour .stops .stop img,.villa .tour .stops .stop:nth-child(even) img { border-radius:2px; aspect-ratio:1.58; outline:none; box-shadow:none }
+.villa .tour .stops .stop[aria-pressed=true] { color:#063e7c; font-weight:650 }
+.villa .tour .stops .stop[aria-pressed=true] img { outline:3px solid #0969ae; outline-offset:3px }
+#rooms .room-panel { background:#e7f0f3; border-radius:0; grid-template-columns:1.6fr 1fr }
+#rooms .room-panel img { border-radius:0; max-height:78svh; min-height:370px; aspect-ratio:1.32 }
+#rooms .room-panel > div { padding:clamp(30px,5vw,104px) }
+#rooms .room-panel h3,.feature-block .pair-stories h3 { font-size:clamp(38px,3.9vw,68px); line-height:1.03 }
+#rooms .editor-note { margin-left:max(var(--gutter),calc((100% - 1580px) / 2)) }
+.frame.split { padding-block:0; gap:0; border:none; grid-template-columns:1fr 1fr; background:#e7f0f3 }
+.frame.split > img { max-height:84svh; border-radius:0; height:100%; aspect-ratio:1.05 }
+.frame.split > div { padding:clamp(34px,5.3vw,108px) }
+.collections.frame { margin-bottom:0 }
+.collections .guide-grid { gap:0 }
+.collections .guide-grid a,.collections .guide-grid a:nth-child(2) { border-radius:0; aspect-ratio:1.23; padding:clamp(22px,3vw,72px) }
+.collections .guide-grid a:focus-visible { outline-offset:-8px }
+.collections .guide-grid a::after { background:linear-gradient(0deg,#011f45db,#04275184 27%,transparent 68%) }
+.collections .guide-grid a strong { display:inline-flex; align-items:center; gap:.38em }
+.collections .guide-grid a strong::after { content:'→'; font:400 .62em/1 'Segoe UI',Arial,sans-serif; color:#fff2c8 }
+.stay { background:linear-gradient(158deg,#04284f,#073461 70%,#084976) }
+#live-calendar { scroll-margin-top:10px }
+#live-calendar > div { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:12px 28px; margin-bottom:18px }
+#live-calendar .calendar-help { max-width:66ch }
+#live-calendar .calendar-help h3 { color:var(--sun); font:400 clamp(26px,2.4vw,38px)/1.14 var(--serif); letter-spacing:-.03em; margin:0 0 7px }
+#live-calendar .calendar-help p { font-size:16px; line-height:1.45; text-wrap:pretty }
+#live-calendar > div .text-link { margin:0; justify-self:start }
+#live-calendar iframe { border-radius:5px; height:max(670px,min(78svh,910px)) }
+@media(max-width:980px) {
+  #live-calendar > div { grid-template-columns:minmax(0,1fr) 44px; gap:4px 12px }
+  #live-calendar .calendar-help { grid-column:1/-1 }
+  #live-calendar > div .text-link { grid-column:1 }
+  #live-calendar > div .close-calendar { grid-column:2 }
+  #rooms .room-panel { grid-template-columns:1.25fr 1fr }
+}
+@media(max-width:760px) {
+  .villa .intro { align-items:start; gap:13px; margin-bottom:22px }
+  .villa .intro h2 { font-size:clamp(38px,10.8vw,65px) }
+  .villa .intro .eyebrow { margin-bottom:8px }
+  .villa .tour .tour-stage { height:clamp(322px,min(104vw,58svh),565px) }
+  .villa .tour-tools { width:calc(100% - 26px); gap:9px; padding-block:12px 18px }
+  .tour-tools .tour-controls { gap:4px }
+  .tour-tools .tour-controls .round { width:44px; height:44px }
+  .tour-tools .tour-caption { flex-direction:column; gap:3px; min-width:clamp(94px,27vw,134px); font-size:15px }
+  .tour-tools .tour-caption span { font-size:11px }
+  .tour-tools .tour-gallery { font-size:14px; gap:5px }
+  .villa .tour .stops { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 12px }
+  .villa .tour .stops .stop { font-size:13px; gap:6px }
+  .villa .tour .stops .stop img,.villa .tour .stops .stop:nth-child(even) img { aspect-ratio:1.32 }
+  .frame.split,#rooms .room-panel { grid-template-columns:1fr }
+  #rooms .room-panel img,.frame.split > img { max-height:none; min-height:0; aspect-ratio:1.18; height:auto; order:0 }
+  #rooms .room-panel > div,.frame.split > div { padding:30px var(--gutter) 36px }
+  #rooms .room-panel h3,.feature-block .pair-stories h3 { font-size:36px }
+  .collections .guide-grid { grid-template-columns:1fr }
+  .collections .guide-grid a,.collections .guide-grid a:nth-child(2) { aspect-ratio:1.65 }
+  #live-calendar .calendar-help h3 { font-size:23px }
+  #live-calendar .calendar-help p { font-size:15px }
+  #live-calendar > div { margin-bottom:8px }
+  #live-calendar iframe { margin-left:calc(6px - var(--gutter)); width:calc(100% + var(--gutter) * 2 - 12px); height:max(680px,82svh) }
+}
+@media(max-width:380px) {
+  .tour-tools .tour-gallery { font-size:13px }
+  .tour-tools .tour-gallery svg { display:none }
+  .tour-tools .tour-caption { font-size:14px; min-width:92px }
+  .tour-tools .tour-controls { gap:2px }
+  .villa .tour-tools { gap:3px; width:calc(100% - 16px) }
+}
+@keyframes wash {
+  from { clip-path:ellipse(9% 18% at 80% 40%); opacity:.28 }
+  to { clip-path:ellipse(142% 148% at 80% 40%); opacity:1 }
+}
+@keyframes room-light { from { opacity:.35; transform:translateY(7px) } to { opacity:1; transform:none } }
+@media(prefers-reduced-motion:no-preference) {
+  .day .masthead { transition:height .22s ease-out }
+  .day .masthead:not(.underway) { transition:height .22s ease-out, background .35s ease-out }
+  .day .scenery img.shown + img.shown { animation:wash .95s var(--ease) both }
+  .sun-track i { transition:left .85s var(--ease),top .72s var(--ease) }
+  .chapter-copy,.chapter strong,.hotspot span,.tour .stop img { transition:color .36s,opacity .2s,translate .4s var(--ease),filter .3s }
+  .room-panel:not([hidden]) > * { animation:room-light .55s var(--ease) both }
+  .tour .tour-image img.shown { animation:appear .46s ease both }
+}
+
+/* Room and island pages share the same seafront, with no controls on the images. */
+.day.guide-hero .villa-glance { margin:20px 0 0 }
+.room-area { touch-action:pan-y pinch-zoom }
+.villa .tour .hotspot:focus-visible { outline:3px solid var(--blue); outline-offset:0 }
+.frame#activities { width:100% }
+#activities .section-title { width:var(--reading); margin-inline:auto }
+#activities .pair-stories { gap:0 }
+#activities .pair-stories article { min-width:0; padding-inline:var(--gutter) }
+#activities .pair-stories article>img { width:calc(100% + 2 * var(--gutter)); max-width:none; aspect-ratio:1.45; border-radius:0; margin:0 calc(-1 * var(--gutter)) 26px }
+#activities .pair-stories article>a { min-height:44px; margin-left:0; margin-right:16px }
+#activities .pair-stories h3 { font-size:clamp(35px,3.3vw,64px); text-wrap:balance }
+#activities .pair-stories a,.reserve-note a { text-align:left }
+@media(max-width:760px) {
+  #activities .pair-stories { grid-template-columns:1fr; gap:38px }
+  #activities .pair-stories article>img { margin-bottom:20px; aspect-ratio:1.3 }
+  #activities .pair-stories article>a { margin-right:9px }
+  .day.guide-hero .villa-glance { margin-top:15px }
+  .day.guide-hero .story h1 { margin-top:0 }
+  .day.guide-hero .day-main .eyebrow { display:none }
+  .villa .intro .eyebrow,.collections .eyebrow,#rooms .eyebrow,#activities .eyebrow { margin-bottom:10px; letter-spacing:.1em }
+  #rooms .room-panel>div,.frame.split>div { position:relative }
+  #rooms .room-panel>div::before,.frame.split>div::before {
+    content:''; pointer-events:none; position:absolute; inset:-18px 0 auto; height:19px;
+    background:#e7f0f3; border-radius:80% 20% 0 0 / 100% 95% 0 0
+  }
+  .guide-hero.island-hero .guide-shortcuts { column-gap:14px }
+  .guide-hero.island-hero .guide-shortcuts a { font-size:14px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  /* A cross-document snapshot intercepted the first click on the new page.
+     Keep motion on the photography, with no layer over the header. */
+  @supports (animation-timeline:scroll()) {
+    @keyframes horizon { to { translate:0 10% } }
+    .day .scenery { animation:horizon linear both; animation-timeline:scroll(root); animation-range:0px 90svh }
+  }
+}
+
