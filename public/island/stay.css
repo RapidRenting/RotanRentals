@@ -1307,7 +1307,19 @@ html { scroll-padding-top:76px }
 #live-calendar .calendar-help h3 { color:var(--sun); font:400 clamp(26px,2.4vw,38px)/1.14 var(--serif); letter-spacing:-.03em; margin:0 0 7px }
 #live-calendar .calendar-help p { font-size:16px; line-height:1.45; text-wrap:pretty }
 #live-calendar > div .text-link { margin:0; justify-self:start }
-#live-calendar iframe { border-radius:5px; height:max(670px,min(78svh,910px)) }
+#live-calendar .property-calendar {
+  width:min(100%, 608px); margin:0 auto 36px; padding:6px 0 2px;
+  border-radius:16px; color:#072c53; background:#fff; text-align:center;
+}
+.property-calendar .manager-return {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:8px 12px; min-height:44px; color:#104aa5; font-size:15px; line-height:1.35;
+  font-weight:650; text-decoration:underline; text-underline-offset:3px;
+}
+.manager-return svg { flex:0 0 16px; width:16px; height:16px; transform:rotate(180deg) }
+.manager-return:focus-visible { outline:3px solid #104aa5; outline-offset:-3px; box-shadow:none }
+.property-calendar strong { display:block; margin:3px 0 10px; font-size:16px; line-height:1.25 }
+#live-calendar iframe { max-width:574px; height:680px; margin:0 auto; border-radius:0 }
 @media(max-width:980px) {
   #live-calendar > div { grid-template-columns:minmax(0,1fr) 44px; gap:4px 12px }
   #live-calendar .calendar-help { grid-column:1/-1 }
@@ -1338,7 +1350,9 @@ html { scroll-padding-top:76px }
   #live-calendar .calendar-help h3 { font-size:23px }
   #live-calendar .calendar-help p { font-size:15px }
   #live-calendar > div { margin-bottom:8px }
-  #live-calendar iframe { margin-left:calc(6px - var(--gutter)); width:calc(100% + var(--gutter) * 2 - 12px); height:max(680px,82svh) }
+}
+@media(max-width:620px) {
+  #live-calendar .property-calendar { margin-left:calc(6px - var(--gutter)); width:calc(100% + var(--gutter) * 2 - 12px) }
 }
 @media(max-width:380px) {
   .tour-tools .tour-gallery { font-size:13px }

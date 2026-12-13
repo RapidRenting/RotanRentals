@@ -844,6 +844,72 @@ const islandPanels = (() => {
 
   const calendar = one('#live-calendar');
   const toggle = one('.calendar-toggle');
+  let bookingFrame = one('iframe', calendar);
+  // Embed only Lodgix's single-property date picker. The manager link is
+  // native page navigation, outside the cross-origin booking document.
+  const bookingOrigin = 'https://www.lodgix.com';
+  let lastWidth = 0;
+  let pickerLanguage, pickerObserver, providerReady;
+  function fitDays() {
+    if (calendar.hidden || !bookingFrame.contentWindow) return;
+    // Its seven columns sit inside an 8px margin on either side. Lodgix
+    // validates the sender against the origin-only referrer on this frame.
+    const width = Math.min(556, Math.floor((bookingFrame.clientWidth - 16) / 7) * 7);
+    if (width > 0 && width !== lastWidth) {
+      lastWidth = width;
+      bookingFrame.contentWindow.postMessage('width=' + width, bookingOrigin);
+    }
+  }
+  function refitDays() {
+    lastWidth = 0;
+    fitDays();
+  }
+  function loadBookingCalendar() {
+    const locale = document.documentElement.lang.split('-')[0];
+    if (pickerLanguage === locale) return fitDays();
+    const picker = new URL('/booking-calendar/websites/23844/properties/82207/', bookingOrigin);
+    picker.searchParams.set('iframe', bookingFrame.id);
+    picker.searchParams.set('v', '9');
+    picker.searchParams.set('lang', locale);
+    if (!pickerLanguage) {
+      window.addEventListener('message', onPickerMessage);
+      if ('ResizeObserver' in window) pickerObserver = new ResizeObserver(fitDays);
+      else window.addEventListener('resize', fitDays);
+    }
+    // Recreate the child on a cold history load or language change. A restored
+    // subframe can ignore the host width. Keep the live one on warm Back.
+    if (pickerLanguage || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+      pickerObserver?.disconnect();
+      const fresh = bookingFrame.cloneNode(false);
+      fresh.removeAttribute('src');
+      fresh.style.removeProperty('height');
+      bookingFrame.replaceWith(fresh);
+      bookingFrame = fresh;
+    }
+    pickerLanguage = locale;
+    providerReady = false;
+    bookingFrame.addEventListener('load', refitDays);
+    pickerObserver?.observe(bookingFrame);
+    bookingFrame.src = picker.href;
+  }
+
+  // Accept the provider's sizing protocol only from the actual date picker.
+  function onPickerMessage(event) {
+    if (event.origin !== bookingOrigin || event.source !== bookingFrame.contentWindow ||
+        typeof event.data !== 'string') return;
+    const [id, field, value] = event.data.split(',');
+    if (id !== bookingFrame.id) return;
+    if (field === 'height' && Number.isFinite(Number(value))) {
+      bookingFrame.style.height = Math.max(680, Math.min(3200, Number(value) + 16)) + 'px';
+    } else if (field === '_ga') {
+      // No cross-domain analytics identifier is shared.
+      bookingFrame.contentWindow.postMessage('_ga=', bookingOrigin);
+    } else return;
+    if (!providerReady) {
+      providerReady = true;
+      refitDays();
+    }
+  }
   function nameCalendar() {
     one('span', toggle).textContent = calendar.hidden ? t(paired('View calendar', 'Ver calendario')) : t(paired('Hide the calendar', 'Ocultar el calendario'));
   }
@@ -853,8 +919,7 @@ const islandPanels = (() => {
     if (!open && location.hash === '#live-calendar') history.replaceState(history.state, '', '#book');
     toggle.setAttribute('aria-expanded', String(open));
     nameCalendar();
-    const frame = one('iframe', calendar);
-    if (open && !frame.hasAttribute('src')) frame.src = one('a', calendar).href;
+    if (open) loadBookingCalendar();
   }
   function viewDates() {
     if (location.hash !== '#live-calendar') {
@@ -868,7 +933,7 @@ const islandPanels = (() => {
     }
     setCalendar(true);
     calendar.focus({preventScroll:true});
-    calendar.scrollIntoView({block:'start'});
+    calendar.scrollIntoView({behavior:'instant', block:'start'});
   }
   toggle.addEventListener('click', () => {
     if (calendar.hidden) viewDates();
@@ -926,6 +991,7 @@ const islandPanels = (() => {
     }
     if (tour) describeTour();
     syncLanguage();
+    if (!calendar.hidden) loadBookingCalendar();
     if (details.open) describeSheet();
     if (gallery.open && location.hash === '#gallery') {
       options(filter.value);
@@ -950,13 +1016,19 @@ const islandPanels = (() => {
   window.addEventListener('pageshow', event => {
     if (!event.persisted && scenery && scenes[history.state?.lastScene]) showScene(history.state.lastScene);
     if (!event.persisted && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') return;
+    if (!calendar.hidden) refitDays();
     const mark = history.state?.fromLink;
     const owner = mark?.hash === location.hash && document.getElementById(mark.section);
     const link = owner && all('a[href]',owner)[mark.index];
     const anchor = link || (['#book','#contact'].includes(location.hash) && one(location.hash));
     if (!anchor) return;
     requestAnimationFrame(() => {
-      if (!anchor.getClientRects().length || one('dialog[open]') || location.hash === '#live-calendar') return;
+      if (!anchor.getClientRects().length || one('dialog[open]')) return;
+      if (location.hash === '#live-calendar') {
+        if (calendar.hidden || !link || !calendar.contains(link)) return;
+        if (document.activeElement === document.body) link.focus({preventScroll:true});
+        return;
+      }
       const box = anchor.getBoundingClientRect();
       const bar = one('.masthead').getBoundingClientRect().bottom + 8;
       if (box.bottom <= bar || box.top >= innerHeight || (link && (box.top < bar || box.bottom > innerHeight))) {
